@@ -36,7 +36,7 @@
     </style>
   </head>
   <body>
-    <h2>🚀 Bino Smart Query Engine</h2>
+    <h2>Bino Smart Query Engine</h2>
 
     <input id="query" placeholder="e.g. bike repair in raipur urgent" />
     <button onclick="sendQuery()">Process</button>
@@ -47,7 +47,7 @@
       async function sendQuery() {
         const query = document.getElementById("query").value;
 
-        const res = await fetch("http://localhost:3000/process", {
+        const res = await fetch("/process", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

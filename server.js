@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
-  res.send("Bino Smart Query Engine 🚀");
+  res.send("Bino Smart Query Engine");
 });
 
 app.post("/process", (req, res) => {
