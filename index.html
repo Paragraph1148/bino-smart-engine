@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bino Smart Query Engine</title>
+    <style>
+      body {
+        font-family: Arial;
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 20px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+      }
+      button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      pre {
+        margin-top: 20px;
+        background: #f4f4f4;
+        padding: 15px;
+        overflow-x: auto;
+      }
+      #output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🚀 Bino Smart Query Engine</h2>
+
+    <input id="query" placeholder="e.g. bike repair in raipur urgent" />
+    <button onclick="sendQuery()">Process</button>
+
+    <div id="output"></div>
+
+    <script>
+      async function sendQuery() {
+        const query = document.getElementById("query").value;
+
+        const res = await fetch("http://localhost:3000/process", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ query }),
+        });
+
+        const data = await res.json();
+        const outputDiv = document.getElementById("output");
+
+        outputDiv.innerHTML = `
+  <h3>Parsed Result</h3>
+  <p><b>Category:</b> ${data.parsed.category}</p>
+  <p><b>Sub-category:</b> ${data.parsed.sub_category}</p>
+  <p><b>Intent:</b> ${data.parsed.intent}</p>
+  <p><b>Location:</b> ${data.parsed.location}</p>
+
+  <h3>Status</h3>
+  <p><b>Available:</b> ${data.availability.available}</p>
+
+  ${
+    data.suggestions
+      ? `<h3>Suggestions</h3>
+         <ul>
+           ${data.suggestions.map((s) => `<li>${s}</li>`).join("")}
+         </ul>`
+      : ""
+  }
+`;
+      }
+    </script>
+  </body>
+</html>
